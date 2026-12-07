@@ -33,8 +33,8 @@ export const PROJECTS: Project[] = [
          * the card describes both states instead of quietly describing one.
          */
         name: "Efeng Spine Healing Center",
-        blurb: "A real client's clinic site in Shah Alam — the original 2023 build (Ant Design, React), carried through three releases, then rebuilt in September 2026 as a two-locale prerendered app. The rebuild retired Create React App, Ant Design, Bootstrap and React Spring in favour of React Router 7, Vite and Tailwind, because 52 static pages needed none of them.",
-        proof: "In production at efengspine.com: 52 prerendered pages — 26 routes × 2 locales — countable in the published sitemap, with axe accessibility checks on every page and Lighthouse budgets in CI.",
+        blurb: "A real client's clinic site in Shah Alam — the original 2023 build (Ant Design, React), carried through three releases, then rebuilt in September 2026 as a prerendered app in English and Chinese, with Malay added since as a third language. The rebuild retired Create React App, Ant Design, Bootstrap and React Spring in favour of React Router 7, Vite and Tailwind, because a static site of prerendered pages needed none of them.",
+        proof: "In production at efengspine.com: 81 prerendered pages — 27 routes × 3 languages (English, Chinese, Malay) — countable in the published sitemap, with axe accessibility checks on every page and Lighthouse budgets in CI.",
         stack: ["React Router 7", "Vite", "TypeScript", "Tailwind CSS 4", "pnpm", "Netlify"],
         tracks: ["dev"],
         links: [
@@ -73,7 +73,7 @@ export const PROJECTS: Project[] = [
     {
         name: "TradeOps Nexus",
         blurb: "Self-hosted arbitrage platform: a React 19 dashboard over an Express + SQLite API that consolidates spot, perpetual-futures and funding-rate PnL from nine venues into one ledger. Includes SQLite WAL tuning, a custom aggregate cache that ingestion writes invalidate, per-user row scoping, and egress accounting.",
-        proof: "124 backend tests, a documented OpenAPI surface, and a bundle-size budget that fails CI when exceeded.",
+        proof: "Nine exchanges integrated into one ledger, a documented OpenAPI surface, and a bundle-size budget that fails CI when exceeded.",
         stack: ["React 19", "Vite", "TypeScript", "Tailwind CSS 4", "GSAP", "Express", "SQLite", "Vitest"],
         tracks: ["dev"],
         links: [

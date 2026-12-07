@@ -11,8 +11,8 @@ import type { BootLine } from "@/lib/typing"
  * between them is what makes it look like the shell actually ran something.
  */
 export const BOOT_LINES: BootLine[] = [
-    { text: "~/laulj $ pnpm test", kind: "command" },
-    { text: "  124 passed", kind: "output", quotes: "124" },
+    { text: "~/laulj $ grep -c '<loc>' sitemap.xml", kind: "command" },
+    { text: "  81", kind: "output", quotes: "81 prerendered pages" },
     { text: "~/laulj $ forge coverage", kind: "command" },
     { text: "  98.45% lines", kind: "output", quotes: "98.45%" },
     { text: "~/laulj $ curl $API/data/profits", kind: "command" },
