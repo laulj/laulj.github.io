@@ -252,7 +252,7 @@ export const TRACKS: Record<TrackId, Track> = {
         eyebrow: "Full-stack engineer · TypeScript, React 19, Node, SQLite",
         headline: "I build systems that move real money,",
         headlineAccent: "then prove they are correct.",
-        blurb: "Trading and data work turned into software: a nine-venue arbitrage platform with a self-hosted dashboard, a SQLite-backed API, and performance work that took the first paint off a third-party origin. The same codebase carries 100+ backend tests and self-hosted fonts, because the two questions I ask about any number are where it came from and how to check it.",
+        blurb: "Trading and data work turned into software: an arbitrage platform that integrates nine exchanges into one ledger, with a self-hosted dashboard, a SQLite-backed API, and performance work that took the first paint off a third-party origin. Every figure it shows carries its source, because the two questions I ask about any number are where it came from and how to check it.",
         resume: {
             href: "/Junior_Developer_Lau_Lok_Jing.pdf",
             label: "Developer resume (PDF)",
