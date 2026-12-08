@@ -3,6 +3,9 @@ import { CREDENTIALS, EXPERIENCE, KEY_FIGURES, PENDING_METRICS, RESUMES } from "
 import { FEATURED, MORE, SECURITY } from "./projects"
 import * as resume from "./resume"
 import * as projects from "./projects"
+import * as resumeDocuments from "./resume-documents"
+// Vite inlines the workflow as text, so the check stays inside the app tsconfig.
+import workflow from "../../.github/workflows/pages.yml?raw"
 
 /**
  * These are not tests of behaviour; the site has almost none. They are tests of
@@ -53,10 +56,25 @@ describe("the documents behind the page", () => {
     })
 })
 
+describe("the resume PDFs", () => {
+    it("are built to the files the site links and the deploy smoke-checks", () => {
+        for (const doc of resumeDocuments.RESUME_DOCUMENTS) {
+            expect(Object.values(RESUMES).map((r) => r.href)).toContain(`/${doc.file}`)
+            expect(workflow).toContain(doc.file)
+        }
+    })
+
+    it("leave the unsourced figures out", () => {
+        const text = JSON.stringify(resumeDocuments)
+        for (const pending of PENDING_METRICS) expect(text).not.toContain(pending.value)
+        expect(text).not.toContain("30,000")
+    })
+})
+
 describe("house style", () => {
     // The middle dot reads as filler punctuation; the design never uses it as a separator.
     it("never uses a middle dot", () => {
-        const text = JSON.stringify([resume, projects, FEATURED, SECURITY, MORE])
+        const text = JSON.stringify([resume, projects, resumeDocuments, FEATURED, SECURITY, MORE])
         expect(text).not.toContain("·")
     })
 })
