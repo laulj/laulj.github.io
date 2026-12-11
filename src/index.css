@@ -1,43 +1,35 @@
 @import "tailwindcss";
-/* Brand fonts are self-hosted (see src/styles/fonts.css) so no third-party origin
-   sits in the paint path. The previous page pulled a render-blocking stylesheet
-   from fonts.googleapis.com, which cost a cold DNS lookup plus a TLS handshake
-   before the first paint could even begin. */
 @import "./styles/fonts.css";
 
-/* Design tokens. Tailwind 4 turns each of these into utilities (--color-accent-500
-   yields bg-accent-500/text-accent-500 and so on), so the palette lives in one
-   place rather than the 130-line <style> block the hand-written page carried.
-   The values are the ones the previous site already shipped, kept for continuity:
-   the emerald accent matches the GitHub profile badge that points here. */
+/* Graphite & brass. A warm near-white ground, ink-black type and one muted brass
+   used only for links, labels and the hero spiral. Each token becomes a Tailwind
+   utility (bg-paper, text-ink, border-line and so on). */
 @theme {
-    --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --font-display: "Instrument Serif", ui-serif, Georgia, Cambria, serif;
+    --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --color-ink-950: #05070d;
-    --color-ink-900: #0b0f19;
-    --color-ink-850: #0e1425;
-    --color-ink-800: #111827;
-    --color-ink-700: #1f2937;
+    --color-paper: #fcfbf8;
+    --color-sand: #f3f1ec;
+    --color-chip: #f1f1ee;
+    --color-card: #ffffff;
+    --color-line: #e5e2db;
+    --color-line-soft: #eeebe5;
+    --color-line-strong: #cfccc4;
+    --color-ink: #141414;
+    --color-ink-soft: #111111;
+    --color-body: #57554f;
+    --color-muted: #5a5f68;
+    --color-brass: #7f6237;
 
-    --color-accent-200: #a7f3d0;
-    --color-accent-300: #6ee7b7;
-    --color-accent-400: #34d399;
-    --color-accent-500: #10b981;
-    --color-accent-600: #059669;
+    --color-night-line: #2e3238;
+    --color-night-body: #c9cdd3;
+    --color-night-link: #ededea;
 
-    --color-warn-300: #fcd34d;
-    --color-warn-400: #fbbf24;
-    --color-warn-500: #f59e0b;
-
-    /* Tertiary text. Tailwind's slate-500 (#64748b) was carrying this job, and it
-       measures 3.74:1 against the darkest panel in the build (the terminal title
-       bar) and 4.02:1 against the page -- under the 4.5:1 AA floor for body text,
-       which is exactly what it was being used for. This step sits just below
-       slate-400, so the tier stays visibly quieter than secondary text while
-       clearing AA on every background actually used here: worst case 5.34:1. */
-    --color-slate-450: #7f8ea3;
+    /* Motion tokens, shared with TheFi: one ease-out curve, three durations. */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-press: 120ms;
+    --dur-fast: 160ms;
+    --dur-base: 240ms;
 }
 
 @layer base {
@@ -46,137 +38,248 @@
         -webkit-text-size-adjust: 100%;
     }
 
-    /* Dark-only by design: the page argues for engineering judgement, so it should
-       not carry a light-mode variant that nothing actually uses. */
     body {
-        @apply bg-ink-900 font-sans text-slate-200 antialiased;
+        @apply bg-paper font-sans text-body antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply text-ink;
+    }
+
+    a {
+        @apply text-brass;
+        transition: color var(--dur-fast) var(--ease-out);
+    }
+
+    a:hover {
+        @apply text-ink;
     }
 
     ::selection {
-        @apply bg-accent-500/30 text-white;
+        background: rgba(127, 98, 55, 0.18);
+        color: var(--color-ink);
     }
 
-    /* Anyone who asks their OS for less motion gets none — the GSAP timelines are
-       also disabled in usePrefersReducedMotion, so this is belt and braces. */
-    @media (prefers-reduced-motion: reduce) {
-        html {
-            scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-            animation-duration: 0.001ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.001ms !important;
-        }
+    :focus-visible {
+        outline: 2px solid var(--color-brass);
+        outline-offset: 3px;
+        border-radius: 6px;
     }
 }
 
-/* ── Ambient background ──────────────────────────────────────────────────────
-   Deliberately unlayered: nothing here competes with a Tailwind utility on the
-   same element, so there is no cascade fight to lose.
+/* Motion: CSS only. Things arrive with a 12px rise and a fade on the shared curve. */
 
-   The orbs and grid live in CSS rather than on the canvas because a large blurred
-   gradient is nearly free as a composited layer and expensive to redraw 60 times a
-   second. Motion is slow and *linear* on purpose: for constant ambient movement an
-   easing curve makes a loop read as a one-shot animation restarting. */
-
-.ambient-grid {
-    background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: radial-gradient(ellipse 130% 85% at 50% 0%, #000 25%, transparent 80%);
-}
-
-.ambient-orb {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(90px);
-    /* transform-only animation keeps this on the compositor */
-    will-change: transform;
-}
-
-.ambient-orb-a {
-    top: -14rem;
-    left: 2%;
-    height: 34rem;
-    width: 34rem;
-    background: rgba(16, 185, 129, 0.16);
-    animation: ambient-drift-a 54s linear infinite;
-}
-
-.ambient-orb-b {
-    top: 16%;
-    right: -2%;
-    height: 26rem;
-    width: 26rem;
-    background: rgba(13, 148, 136, 0.13);
-    animation: ambient-drift-b 71s linear infinite;
-}
-
-@keyframes ambient-drift-a {
-    0% {
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-    50% {
-        transform: translate3d(6rem, 3rem, 0) scale(1.08);
-    }
-    100% {
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-}
-
-@keyframes ambient-drift-b {
-    0% {
-        transform: translate3d(0, 0, 0) scale(1.05);
-    }
-    50% {
-        transform: translate3d(-5rem, -2.5rem, 0) scale(1);
-    }
-    100% {
-        transform: translate3d(0, 0, 0) scale(1.05);
-    }
-}
-
-/* Fading the mesh out through the top ~140px keeps animated pixels away from the
-   header's backdrop-blur. A blur with moving content behind it has to be
-   re-composited every frame — an easy way to turn a cheap animation into dropped
-   frames on a low-end machine. */
-.ambient-mesh {
-    mask-image: linear-gradient(to bottom, transparent 0, #000 140px);
-}
-
-.ambient-glow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 34rem;
-    width: 34rem;
-    opacity: 0;
-    /* Only the fade is transitioned, on a strong ease-out. The position is written
-       straight to `transform` on each pointer event: any easing there reads as the
-       light lagging behind the cursor, which is worse than no effect at all. */
-    transition: opacity 320ms cubic-bezier(0.23, 1, 0.32, 1);
-    will-change: transform, opacity;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.13) 0%, rgba(16, 185, 129, 0) 62%);
-}
-
-/* The boot intro's block caret. Steps rather than fades, so it reads as a terminal
-   cursor — and it is the only thing in the intro that moves on its own. */
-.intro-caret {
-    display: inline-block;
-    width: 7px;
-    height: 1.05em;
-    margin-left: 3px;
-    vertical-align: text-bottom;
-    background: var(--color-accent-400);
-    animation: intro-blink 1s steps(2, start) infinite;
-}
-
-@keyframes intro-blink {
-    50% {
+@keyframes rise {
+    from {
         opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+.enter > * {
+    animation: rise var(--dur-base) var(--ease-out) both;
+}
+.enter > *:nth-child(2) {
+    animation-delay: 60ms;
+}
+.enter > *:nth-child(3) {
+    animation-delay: 120ms;
+}
+.enter > *:nth-child(4) {
+    animation-delay: 180ms;
+}
+.enter > *:nth-child(5) {
+    animation-delay: 240ms;
+}
+.enter-late {
+    animation: rise var(--dur-base) var(--ease-out) 200ms both;
+}
+
+/* Scroll reveal where the browser can drive it from the compositor; elsewhere the
+   section simply is there, which is a fine fallback. */
+@supports (animation-timeline: view()) {
+    .reveal {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+    }
+}
+
+.lift {
+    transition:
+        transform var(--dur-base) var(--ease-out),
+        box-shadow var(--dur-base) var(--ease-out);
+}
+.lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -24px rgba(20, 20, 20, 0.35);
+}
+
+.btn {
+    transition:
+        transform var(--dur-press) var(--ease-out),
+        opacity var(--dur-fast) var(--ease-out);
+}
+.btn:hover {
+    opacity: 0.86;
+}
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* Segmented nav: the active item cross-fades to a raised white chip. */
+.seg {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 12px;
+    background: var(--color-sand);
+    border: 1px solid var(--color-line);
+}
+.seg a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: 9px;
+    color: var(--color-body);
+    transition:
+        background-color var(--dur-fast) var(--ease-out),
+        color var(--dur-fast) var(--ease-out),
+        box-shadow var(--dur-fast) var(--ease-out),
+        transform var(--dur-press) var(--ease-out);
+}
+.seg a:hover,
+.seg a[aria-current="true"] {
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow:
+        0 1px 2px rgba(20, 20, 20, 0.08),
+        0 0 0 1px rgba(20, 20, 20, 0.04);
+}
+.seg a:active {
+    transform: scale(0.96);
+}
+@media (max-width: 479px) {
+    .seg a {
+        padding: 0 8px;
+        font-size: 13px;
+    }
+}
+
+/* Underline that draws in from the left. */
+.ul {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition:
+        background-size var(--dur-base) var(--ease-out),
+        color var(--dur-fast) var(--ease-out);
+}
+.ul:hover {
+    background-size: 100% 1px;
+}
+
+.arrow {
+    display: inline-block;
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+a:hover .arrow {
+    transform: translateX(3px);
+}
+
+.row {
+    transition:
+        padding-left var(--dur-base) var(--ease-out),
+        background-color var(--dur-fast) var(--ease-out);
+}
+a.row:hover {
+    padding-left: 12px;
+    background: var(--color-sand);
+}
+
+/* Hero spiral: brass dots on the golden angle. Every few seconds one of them
+   "settles": a brighter dot swells and fades over it. */
+
+.sdot {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    margin: -1.5px 0 0 -1.5px;
+    border-radius: 50%;
+    background: var(--color-brass);
+}
+
+.dotlit {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--color-brass);
+    opacity: 0;
+    box-shadow:
+        0 0 0 4px rgba(127, 98, 55, 0.1),
+        0 0 14px 2px rgba(127, 98, 55, 0.25);
+}
+
+/* Two identical keyframes so alternating class names restart the animation. */
+.pa {
+    animation: settleA 1.6s var(--ease-out) both;
+}
+.pb {
+    animation: settleB 1.6s var(--ease-out) both;
+}
+@keyframes settleA {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    25% {
+        opacity: 0.9;
+        transform: scale(1.15);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+@keyframes settleB {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    25% {
+        opacity: 0.9;
+        transform: scale(1.15);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
+/* Reduced motion: no travel and no pulse. Colour fades stay, because they carry
+   state (hover, active nav) rather than decoration. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .dotlit {
+        display: none;
+    }
+    .enter > *,
+    .enter-late,
+    .reveal {
+        animation: none !important;
+    }
+    .lift:hover,
+    .btn:active,
+    .seg a:active,
+    a:hover .arrow {
+        transform: none !important;
+    }
+    a.row:hover {
+        padding-left: 0;
     }
 }
