@@ -4,7 +4,7 @@
  * tech as pills. A4, single column, so applicant tracking systems read it in order.
  */
 import { readFileSync } from "node:fs"
-import { CERTIFICATES, EDUCATION, PERSON, PUBLICATION, type Entry, type ResumeDocument } from "../../src/data/resume-documents.ts"
+import { EDUCATION, PERSON, PUBLICATION, type Entry, type ResumeDocument } from "../../src/data/resume-documents.ts"
 
 const font = (file: string) => readFileSync(new URL(`../../src/assets/fonts/${file}`, import.meta.url)).toString("base64")
 
@@ -153,7 +153,7 @@ time { flex: none; font-family: "Geist Mono", monospace; font-size: 7.8pt; color
 ${section("Experience", doc.experience.map(entry).join(""))}
 ${section("Selected projects", doc.projects.map(entry).join(""))}
 ${section("Skills", `<dl class="skills">${doc.skills.map((group) => `<dt>${escape(group.group)}</dt><dd>${pills(group.items)}</dd>`).join("")}</dl>`)}
-${section("Certificates", `<ul class="certs">${CERTIFICATES.map(certificate).join("")}</ul>`)}
+${section("Certificates", `<ul class="certs">${doc.certificates.map(certificate).join("")}</ul>`)}
 ${section("Education", entry(EDUCATION))}
 ${section("Publication", entry(PUBLICATION))}
 ${section("Languages", `<ul class="languages">${PERSON.languages.map((l) => `<li>${escape(l)}</li>`).join("")}</ul>`)}

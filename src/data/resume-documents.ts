@@ -41,6 +41,7 @@ export interface ResumeDocument {
     experience: Entry[]
     projects: Entry[]
     skills: SkillGroup[]
+    certificates: Entry[]
 }
 
 export const PERSON = {
@@ -66,41 +67,41 @@ export const EDUCATION: Entry = {
 }
 
 export const PUBLICATION: Entry = {
-    title: "Automated Container Code Recognition (ACCR)",
-    org: "IEEE Xplore 10607358",
+    title: "Modelling Studies of Automatic Container Code Recognition System for Real Time Implementation",
+    org: "IEEE",
     when: "Jul 2024",
-    lede: "Designed and built a real-time computer vision system for shipping container codes. Curated and preprocessed the full dataset myself and trained the models end to end in TensorFlow, reaching 89.20% accuracy.",
+    lede: "An end-to-end container code recognition system that runs in real time at 31.72 frames per second with 89.20% end-to-end accuracy. I curated and preprocessed the full dataset and trained the models in TensorFlow.",
     link: { label: "Read the paper", href: "https://ieeexplore.ieee.org/document/10607358" },
 }
 
-/**
- * TODO(Lau): the two Cyfrin entries still carry the dates from the old PDFs and
- * no credential link. Add `link` once the certificate URLs are confirmed.
- */
-export const CERTIFICATES: Entry[] = [
-    {
-        title: "Smart Contract Security",
-        org: "Cyfrin Updraft",
-        when: "Jun 2026",
-    },
-    {
-        title: "Solidity Smart Contract Development",
-        org: "Cyfrin Updraft",
-        when: "Jul 2025",
-    },
-    {
-        title: "CS50's Introduction to Computer Science",
-        org: "HarvardX",
-        when: "Apr 2023",
-        link: { label: "Certificate", href: "https://courses.edx.org/certificates/d3d6c984cc294d3b8efaa040aa16a39f" },
-    },
-    {
+/** Every certificate, newest first. Each resume picks the ones that fit its role. Source: Lau's LinkedIn export, Dec 2026. */
+const cyfrin = (title: string, when: string, slug: string): Entry => ({
+    title,
+    org: "Cyfrin Updraft",
+    when,
+    link: { label: "Credential", href: `https://profiles.cyfrin.io/u/lokjing80/achievements/${slug}` },
+})
+
+export const CERTIFICATES = {
+    security: cyfrin("Smart Contract Security", "Jun 2026", "security"),
+    advancedFoundry: cyfrin("Advanced Foundry", "Apr 2026", "advanced-foundry"),
+    foundry: cyfrin("Foundry Fundamentals", "Jan 2026", "foundry"),
+    solidity: cyfrin("Solidity Smart Contract Development", "Jul 2025", "solidity"),
+    blockchainBasics: cyfrin("Blockchain Basics", "May 2025", "blockchain-basics"),
+    alchemy: { title: "Ethereum Developer Bootcamp", org: "Alchemy University", when: "Aug 2023" } as Entry,
+    cs50w: {
         title: "CS50's Web Programming with Python and JavaScript",
         org: "HarvardX",
         when: "Apr 2023",
-        link: { label: "Certificate", href: "https://certificates.cs50.io/a6fe673a-4dd0-4ce3-97d7-6d6c16f582c5.pdf?size=A4" },
-    },
-]
+        link: { label: "Credential", href: "https://certificates.cs50.io/a6fe673a-4dd0-4ce3-97d7-6d6c16f582c5.pdf?size=A4" },
+    } as Entry,
+    cs50x: {
+        title: "CS50's Introduction to Computer Science",
+        org: "HarvardX",
+        when: "Apr 2023",
+        link: { label: "Credential", href: "https://courses.edx.org/certificates/d3d6c984cc294d3b8efaa040aa16a39f" },
+    } as Entry,
+}
 
 // ── Shared entries, worded once ──────────────────────────────────────────────
 
@@ -191,9 +192,10 @@ export const FULL_STACK: ResumeDocument = {
     skills: [
         { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Go", "SQL", "Solidity"] },
         { group: "Frontend", items: ["React 19", "React Router 7", "Vite", "Tailwind CSS", "TanStack Query", "Ant Design"] },
-        { group: "Backend", items: ["Node.js", "Express", "Hono", "Django", "SQLite", "REST and WebSocket APIs"] },
+        { group: "Backend", items: ["Node.js", "Express", "Hono", "Django REST Framework", "SQLite", "REST and WebSocket APIs"] },
         { group: "Delivery", items: ["Docker", "AWS", "GitHub Actions", "Vitest", "Sentry", "Lighthouse CI"] },
     ],
+    certificates: [CERTIFICATES.security, CERTIFICATES.solidity, CERTIFICATES.cs50w, CERTIFICATES.cs50x],
 }
 
 export const WEB3: ResumeDocument = {
@@ -207,6 +209,7 @@ export const WEB3: ResumeDocument = {
         THESEUS,
         {
             title: "Merkle Airdrop",
+            when: "Mar – Apr 2026",
             lede: "Token distribution that verifies claims with Merkle proofs and EIP-712 signatures, so a relayer can pay the gas. Stateful invariant tests check that no address claims twice and the allocation is never exceeded.",
             stack: ["Solidity", "Foundry"],
             link: { label: "Source", href: "https://github.com/laulj/merkle-airdrop" },
@@ -215,9 +218,21 @@ export const WEB3: ResumeDocument = {
     ],
     skills: [
         { group: "Smart contracts", items: ["Solidity", "Foundry", "OpenZeppelin", "Chainlink", "ERC-20", "ERC-4626"] },
-        { group: "Security", items: ["Manual review", "Slither", "Stateful invariant fuzzing", "Proof-of-concept exploits", "Threat modelling"] },
+        {
+            group: "Security",
+            items: ["Manual review", "Slither", "Aderyn", "Stateful invariant fuzzing", "Formal verification", "Proof-of-concept exploits"],
+        },
         { group: "DeFi", items: ["ethers.js", "LI.FI", "Aave V3", "Compound V3", "Morpho", "Uniswap V3"] },
         { group: "Engineering", items: ["TypeScript", "React", "Node.js", "Python", "Go", "Docker"] },
+    ],
+    certificates: [
+        CERTIFICATES.security,
+        CERTIFICATES.advancedFoundry,
+        CERTIFICATES.foundry,
+        CERTIFICATES.solidity,
+        CERTIFICATES.blockchainBasics,
+        CERTIFICATES.alchemy,
+        CERTIFICATES.cs50x,
     ],
 }
 
