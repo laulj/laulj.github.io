@@ -173,18 +173,26 @@ export const About: FC = () => (
                     </li>
                 ))}
             </ul>
-            <ul aria-label="Courses" className="mt-2 flex flex-col gap-1.5 text-[15px]">
-                {CREDENTIALS.map((credential) => (
-                    <li key={credential.title}>
-                        <a href={credential.url} {...external(credential.url)} className="ul">
-                            {credential.title}
-                        </a>
-                        <span className="text-muted">
-                            , {credential.issuer}, {credential.when}
-                        </span>
-                    </li>
-                ))}
-            </ul>
+            <div className="mt-2">
+                <h3 className="text-sm font-medium tracking-[0.06em] text-brass uppercase">Certifications</h3>
+                <ul className="mt-2 border-t border-line">
+                    {CREDENTIALS.map((credential) => (
+                        <li key={credential.title} className="flex flex-wrap gap-x-6 gap-y-0.5 border-b border-line py-3 text-[15px]">
+                            <span className="flex-[0_0_96px] text-sm font-medium text-muted">{credential.when}</span>
+                            <span className="flex-[1_1_280px]">
+                                {credential.url ? (
+                                    <a href={credential.url} {...external(credential.url)} className="ul font-medium">
+                                        {credential.title}
+                                    </a>
+                                ) : (
+                                    <span className="font-medium text-ink">{credential.title}</span>
+                                )}
+                                <span className="text-muted">, {credential.issuer}</span>
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
         </div>
     </section>
 )

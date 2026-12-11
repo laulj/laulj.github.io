@@ -92,10 +92,10 @@ export const KEY_FIGURES: Metric[] = [
     {
         value: "IEEE",
         label: "published research, 2024",
-        asOf: "2024",
+        asOf: "2024-07",
         provenance: {
             kind: "publication",
-            ref: "ACCR container code recognition, IEEE Xplore 10607358",
+            ref: "Modelling Studies of Automatic Container Code Recognition System for Real Time Implementation, IEEE, 6 Jul 2024 (Xplore 10607358)",
             url: "https://ieeexplore.ieee.org/document/10607358",
         },
     },
@@ -123,13 +123,13 @@ export const EXPERIENCE: Role[] = [
     {
         when: "2024",
         role: "Published researcher, IEEE",
-        detail: "ACCR container code recognition, built on the CCCR system.",
+        detail: "Modelling Studies of Automatic Container Code Recognition System for Real Time Implementation (July 2024): an end-to-end system running at 31.72 fps with 89.20% accuracy, built on CCCR.",
         link: { label: "Read the paper", href: "https://ieeexplore.ieee.org/document/10607358" },
     },
     {
-        when: "2022",
+        when: "2017 – 2022",
         role: "B.Eng. Electrical & Electronics, TARUMT",
-        detail: "GPA 3.65 / 4.0",
+        detail: "With Honours, GPA 3.65 / 4.0. Accredited by the Engineering Accreditation Council and the Board of Engineers Malaysia.",
         // TARUMT issues this as a blockchain-anchored certificate, so a reader can verify it.
         link: { label: "Degree certificate (PDF)", href: "/EEBachelorDegCertificate.pdf" },
     },
@@ -147,7 +147,10 @@ export const SKILLS: string[] = [
     "Solidity",
     "Foundry",
     "Slither",
+    "Aderyn",
+    "Fuzzing",
     "Python",
+    "Django",
     "Go",
     "Docker",
     "GitHub Actions",
@@ -157,26 +160,57 @@ export interface Credential {
     title: string
     issuer: string
     when: string
-    url: string
+    /** A verifiable record where the issuer provides one. */
+    url?: string
 }
 
+/** From Lau's LinkedIn record (Dec 2026), newest first. Cyfrin links open the public achievement page. */
 export const CREDENTIALS: Credential[] = [
     {
-        title: "Solidity Smart Contract Developer & Auditor",
+        title: "Smart Contract Security",
         issuer: "Cyfrin Updraft",
-        when: "2025–2026",
-        url: "https://github.com/laulj/audit-reports",
+        when: "Jun 2026",
+        url: "https://profiles.cyfrin.io/u/lokjing80/achievements/security",
     },
     {
-        title: "CS50's Web Programming with Python & JavaScript",
+        title: "Advanced Foundry",
+        issuer: "Cyfrin Updraft",
+        when: "Apr 2026",
+        url: "https://profiles.cyfrin.io/u/lokjing80/achievements/advanced-foundry",
+    },
+    {
+        title: "Foundry Fundamentals",
+        issuer: "Cyfrin Updraft",
+        when: "Jan 2026",
+        url: "https://profiles.cyfrin.io/u/lokjing80/achievements/foundry",
+    },
+    {
+        title: "Solidity Smart Contract Development",
+        issuer: "Cyfrin Updraft",
+        when: "Jul 2025",
+        url: "https://profiles.cyfrin.io/u/lokjing80/achievements/solidity",
+    },
+    {
+        title: "Blockchain Basics",
+        issuer: "Cyfrin Updraft",
+        when: "May 2025",
+        url: "https://profiles.cyfrin.io/u/lokjing80/achievements/blockchain-basics",
+    },
+    {
+        title: "Ethereum Developer Bootcamp",
+        issuer: "Alchemy University",
+        when: "2023",
+    },
+    {
+        title: "CS50's Web Programming with Python and JavaScript",
         issuer: "HarvardX",
-        when: "2022–2023",
+        when: "Apr 2023",
         url: "https://certificates.cs50.io/a6fe673a-4dd0-4ce3-97d7-6d6c16f582c5.pdf?size=A4",
     },
     {
         title: "CS50's Introduction to Computer Science",
         issuer: "HarvardX",
-        when: "2023",
+        when: "Apr 2023",
         url: "https://courses.edx.org/certificates/d3d6c984cc294d3b8efaa040aa16a39f",
     },
 ]
