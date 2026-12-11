@@ -11,7 +11,8 @@
         "test": "vitest run",
         "test:watch": "vitest",
         "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check .",
+        "resumes": "node scripts/resumes/build.ts"
     },
     "dependencies": {
         "@tailwindcss/vite": "^4.3.3",
@@ -23,6 +24,7 @@
         "@types/react": "^19.2.17",
         "@types/react-dom": "^19.2.3",
         "@vitejs/plugin-react": "^6.0.4",
+        "playwright": "1.63.0",
         "prettier": "^3.9.6",
         "tailwindcss": "^4.3.3",
         "typescript": "~6.0.2",
