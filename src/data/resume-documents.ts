@@ -50,7 +50,7 @@ export const PERSON = {
     phone: "+60 17-970 1529",
     email: CONTACT.email,
     links: [
-        { label: "laulj.github.io", href: "https://laulj.github.io" },
+        { label: "laulokjing.com", href: "https://laulokjing.com" },
         { label: "github.com/laulj", href: CONTACT.github },
         { label: "linkedin.com/in/laulj80", href: CONTACT.linkedin },
     ] as Link[],
@@ -63,7 +63,7 @@ export const EDUCATION: Entry = {
     where: "Kuala Lumpur",
     when: "Sep 2017 – Jun 2022",
     lede: "Tunku Abdul Rahman University of Management and Technology. GPA 3.65 / 4.0.",
-    link: { label: "Degree certificate", href: "https://laulj.github.io/EEBachelorDegCertificate.pdf" },
+    link: { label: "Degree certificate", href: "https://laulokjing.com/EEBachelorDegCertificate.pdf" },
 }
 
 export const PUBLICATION: Entry = {
