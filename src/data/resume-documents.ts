@@ -178,6 +178,14 @@ const ARISTECA: Entry = {
     stack: ["TypeScript", "PostgreSQL", "React"],
 }
 
+/** Both began in 2023 as CS50 projects. Tests, as their repositories have them on 2026-12-27: 120 and 49, browser tests included. */
+const PUBLIC_APPS: Entry = {
+    title: "Portfolio Tracker and Running Log",
+    when: "2023, rebuilt 2026",
+    lede: "Two web apps whose code you can read: one shows what your crypto cost and what it is worth now, the other keeps the distance, time and laps of every run. Both began as CS50 projects. Tests in a real browser, at desktop and phone size, run on every pull request. [github.com/laulj/portfolio](https://github.com/laulj/portfolio) and [github.com/laulj/runningLog-App](https://github.com/laulj/runningLog-App)",
+    stack: ["Django", "React", "TypeScript", "Playwright", "Docker"],
+}
+
 // ── The two documents ────────────────────────────────────────────────────────
 
 export const FULL_STACK: ResumeDocument = {
@@ -186,7 +194,7 @@ export const FULL_STACK: ResumeDocument = {
     summary:
         "I build software that moves money, then I try to break it. I work across the stack in TypeScript, React, Rust, Python and Go. Three products are live today, two of them for paying clients: a car wash operations platform, a clinic site in three languages, and TheFi, a DeFi aggregator of my own. I also audit smart contracts, which shapes how I test my own code. Trained as an electrical engineer, with an IEEE paper on computer vision.",
     experience: [CLIENT_WORK, TRADING_AND_DEFI, { ...AUDITING, bullets: AUDITING.bullets?.slice(0, 2) }],
-    projects: [THESEUS, ARISTECA, { ...DUSD, stack: ["Solidity", "Foundry"] }],
+    projects: [THESEUS, ARISTECA, PUBLIC_APPS, { ...DUSD, stack: ["Solidity", "Foundry"] }],
     skills: [
         { group: "Languages", items: ["TypeScript", "JavaScript", "Rust", "Python", "Go", "SQL", "Solidity"] },
         { group: "Frontend", items: ["React 19", "React Router 7", "Vite", "Tailwind CSS", "TanStack Query", "Ant Design"] },

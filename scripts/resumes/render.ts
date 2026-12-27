@@ -29,7 +29,7 @@ function entry(item: Entry): string {
         <h3>${escape(item.title)}${org ? `<span class="org">${escape(org)}</span>` : ""}</h3>
         ${item.when ? `<time>${escape(item.when)}</time>` : ""}
     </header>
-    ${item.lede ? `<p>${escape(item.lede)}${href ? ` <span class="ref">${href}</span>` : ""}</p>` : ""}
+    ${item.lede ? `<p>${words(item.lede)}${href ? ` <span class="ref">${href}</span>` : ""}</p>` : ""}
     ${item.bullets?.length ? `<ul class="bullets">${item.bullets.map((b) => `<li>${words(b)}</li>`).join("")}</ul>` : ""}
     ${!item.lede && href ? `<p class="ref">${href}</p>` : ""}
     ${pills(item.stack)}
