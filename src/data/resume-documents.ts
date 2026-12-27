@@ -3,8 +3,9 @@
  * under public/ (see scripts/resumes/). Edit the words here, then rebuild.
  *
  * Same rule as the site: a figure goes in only if resume.ts or projects.ts can
- * back it. The unsourced revenue and settled-legs claims stay out, and so does
- * any severity count from the 0xMarkets audit, whose terms keep it private.
+ * back it, or if a note beside it says where it was counted. The unsourced
+ * revenue and settled-legs claims stay out, and so does any severity count from
+ * the 0xMarkets audit, whose terms keep it private.
  *
  * Imports carry .ts extensions so Node can run this file directly.
  */
@@ -105,31 +106,38 @@ export const CERTIFICATES = {
 
 // ── Shared entries, worded once ──────────────────────────────────────────────
 
+// Tests of the car wash platform: 1,526 in the backend and 209 in the frontend, counted on 2026-10-07.
 const CLIENT_WORK: Entry = {
     title: "Freelance Full-Stack Engineer",
     org: "Self-employed",
     where: "Kuala Lumpur",
     when: "Mar 2023 – Present",
     bullets: [
-        "Built the operations platform a Malaysian mobile car wash business runs on: customers, prepaid packages, staff dispatch, invoicing through LHDN MyInvois e-invoicing, and analytics. In production since October 2026, with Sentry error monitoring and a rehearsed database restore.",
-        "Rebuilt efengspine.com for Efeng Spine Healing Center as a prerendered React Router 7 app: 81 pages in English, Chinese and Malay, with accessibility checks on every page and Lighthouse budgets enforced in CI. I built the first version in 2023 with React and Ant Design.",
-        "Took bitara.co from zero to 19 of 36 tracked Gemini answers citing it, using SGAO, a pipeline I built to measure how ChatGPT, Gemini and Google AI Overviews describe a client.",
+        "Built the operations platform a Malaysian mobile car wash business runs on: customers, prepaid packages, staff dispatch, invoicing and analytics. In production since October 2026, with more than 1,700 automated tests, Sentry error monitoring and a rehearsed database restore. LHDN MyInvois e-invoicing is built in, not yet switched on.",
+        "Rebuilt [efengspine.com](https://efengspine.com) for Efeng Spine Healing Center as a prerendered React Router 7 app: 81 pages in English, Chinese and Malay, with accessibility checks on every page and Lighthouse budgets enforced in CI. I built the first version in 2023 with React and Ant Design.",
+        "Got bitara.co, a blockchain company's site, cited in 19 of 36 answers that Google's Gemini gives about its field, up from none. Measured with SGAO, a pipeline I built to see how ChatGPT, Gemini and Google AI Overviews describe a client.",
         "Wrote Go toolkits for Malaysian fintech: a kit for LHDN MyInvois e-invoicing and a headless Fiuu payment service.",
     ],
-    stack: ["Django", "Python", "TypeScript", "React Router 7", "Go", "AWS", "Sentry", "Netlify"],
+    stack: ["Django", "Python", "PostgreSQL", "TypeScript", "React Router 7", "Go", "AWS", "Sentry", "Netlify"],
 }
+
+const THEFI =
+    "Shipped TheFi ([thefi.dev](https://thefi.dev)), a DeFi aggregator that finds the best rate for each swap, deposit and loan and never holds the user's funds: swaps across six chains through LI.FI and KyberSwap, lending across Aave V3, Spark, Compound V3, Morpho and Lista. The browser checks every transaction against a built-in list of trusted contracts before the user signs."
+// 3,020 tests on its main branch, counted on 2026-12-27.
+const ARCORVUS =
+    "Building Arcorvus, a trading platform in Rust that buys on one exchange and sells on another, for several accounts in one process. It writes each input to a journal before acting, so any trade can be replayed to the identical result. In testing, with about 3,000 automated tests."
+const STARTRACE =
+    "Built StarTrace, forensics for blockchain exploits: from an address on Ethereum or BNB Chain it follows the money payment by payment and draws the trail as a graph. One Rust engine serves both a CLI and an API. Access on request."
+const BRIDGING =
+    "Before Arcorvus, handled cross-chain bridging, balance queries and transaction submission in an earlier TypeScript arbitrage engine, with ethers.js and a dedicated blockchain node to stay clear of rate limits."
 
 const TRADING_AND_DEFI: Entry = {
     title: "Software Engineer, Trading and DeFi Systems",
     org: "Self-employed",
     where: "Kuala Lumpur",
     when: "Jun 2024 – Present",
-    bullets: [
-        "Built TradeOps Nexus, a self-hosted arbitrage platform that pulls spot, futures and funding PnL from nine exchanges over REST and WebSocket into one ledger. React 19 dashboard on an Express and SQLite API, with 124 backend tests and a documented OpenAPI surface.",
-        "Shipped TheFi (app.thefi.dev), a DeFi aggregator that routes each swap, deposit and loan to the best available rate: swaps across six chains through LI.FI, lending and yield across Aave V3, Spark, Compound V3, Morpho and Lista.",
-        "Handled cross-chain bridging, balance queries and transaction submission with ethers.js, and ran a dedicated blockchain node to remove rate limits, bringing on-chain queries down to about 100 ms.",
-    ],
-    stack: ["TypeScript", "React 19", "Node.js", "Express", "Hono", "SQLite", "ethers.js", "Docker"],
+    bullets: [THEFI, ARCORVUS, STARTRACE, BRIDGING],
+    stack: ["TypeScript", "React 19", "Rust", "PostgreSQL", "Node.js", "Hono", "ethers.js", "Docker"],
 }
 
 const AUDITING: Entry = {
@@ -139,31 +147,35 @@ const AUDITING: Entry = {
     when: "2025 – Present",
     bullets: [
         "Reviewed 0xMarkets, an FX and crypto perpetuals DEX on Bittensor, in a live competitive audit: precision loss and state handling across the accounting and settlement paths, using Slither, Foundry fuzzing and manual review. Findings were reported privately, as the terms require.",
-        "Published an independent review of Uniswap V3 covering flash-loan reentrancy paths, multi-hop swap integrity and the security cost of its gas optimisations, alongside an on-chain exploit analysis and four course audits.",
-        "Active bug hunter on HackenProof and Sherlock.",
+        "Published an independent review of Uniswap V3's core and periphery contracts, with each finding reproduced in Foundry: flash-loan reentrancy paths, multi-hop swap integrity, and what the gas optimisations cost in security. Also published: an on-chain exploit analysis and four course audits.",
+        "Active bug hunter on [HackenProof](https://hackenproof.com/hackers/laulj80) and Sherlock.",
     ],
     stack: ["Solidity", "Foundry", "Slither", "Manual review"],
     link: { label: "Audit reports", href: "https://github.com/laulj/audit-reports" },
 }
 
+// The 200%, the two collaterals and the course are as its README has them.
 const DUSD: Entry = {
     title: "dUSD Stablecoin",
     when: "Feb – Mar 2026",
-    lede: "Over-collateralised stablecoin with a liquidation engine that keeps the protocol solvent under price shocks. Unit, fuzz and stateful invariant tests reach 98.45% line and 100% function coverage on the shipped contracts.",
+    lede: "Over-collateralised stablecoin: every position needs 200% collateral in WETH or WBTC, and anyone can liquidate one that falls below. Based on an exercise in Cyfrin's Foundry course. Unit, fuzz and stateful invariant tests cover 98.45% of its lines and every function.",
     stack: ["Solidity", "Foundry", "Chainlink", "OpenZeppelin"],
     link: { label: "Source", href: "https://github.com/laulj/dUSD-stablecoin" },
 }
 
 const THESEUS: Entry = {
     title: "Theseus",
-    lede: "Autonomous security assessment for authorised engagements. Four specialised agents carry out the assessment, and independent judges score every finding before it reaches the report.",
+    when: "2026 – Present",
+    lede: "AI agents that look for security holes in a system, with its owner's permission. Four specialised agents work on one target, and two AI judges rule on every finding independently before it goes into the report. Access on request.",
+    stack: ["Python", "React", "AWS"],
+    link: { label: "Website", href: "https://theseus.red" },
 }
 
-const CCCR: Entry = {
-    title: "CCCR Container Code Recognition",
-    lede: "The PaddleOCR system behind the IEEE paper, packaged with Docker and a desktop GUI: about 90% accuracy at 58 FPS on one GPU.",
-    stack: ["Python", "PaddleOCR", "Docker"],
-    link: { label: "Source", href: "https://github.com/laulj/CCCR" },
+const ARISTECA: Entry = {
+    title: "Aristeca",
+    when: "2026 – Present",
+    lede: "A shared, lasting memory for AI agents. A skill, a solved problem or a rule is written down once, and any agent can search for it and use it, whether it runs in Claude or in Codex. With it I run several coding agents on my own systems: I set the architecture and the rules, and approve what ships.",
+    stack: ["TypeScript", "PostgreSQL", "React"],
 }
 
 // ── The two documents ────────────────────────────────────────────────────────
@@ -172,28 +184,14 @@ export const FULL_STACK: ResumeDocument = {
     file: RESUMES.dev.href.slice(1),
     title: "Full-Stack Engineer",
     summary:
-        "Full-stack engineer who ships production systems in TypeScript, React, Django and Go. Four products are live today, two of them for paying clients: a car wash operations platform, a trilingual clinic site, a DeFi aggregator and a nine-exchange trading platform. Trained as an electrical engineer with an IEEE-published computer vision system, and audits smart contracts, which shapes how I test my own code.",
+        "I build software that moves money, then I try to break it. I work across the stack in TypeScript, React, Rust, Python and Go. Three products are live today, two of them for paying clients: a car wash operations platform, a clinic site in three languages, and TheFi, a DeFi aggregator of my own. I also audit smart contracts, which shapes how I test my own code. Trained as an electrical engineer, with an IEEE paper on computer vision.",
     experience: [CLIENT_WORK, TRADING_AND_DEFI, { ...AUDITING, bullets: AUDITING.bullets?.slice(0, 2) }],
-    projects: [
-        {
-            title: "Agent tooling",
-            lede: "Aristeca and agent-bus: shared memory and messaging that let several AI coding agents work on one codebase without stepping on each other.",
-        },
-        CCCR,
-        { ...DUSD, stack: ["Solidity", "Foundry"] },
-        {
-            title: "CS50 coursework",
-            when: "2023",
-            lede: "A Django crypto portfolio tracker on the CoinGecko and Binance APIs, and a React running log with charts and a training calendar.",
-            stack: ["Django", "React", "SQLite"],
-            link: { label: "Source", href: "https://github.com/laulj/portfolio" },
-        },
-    ],
+    projects: [THESEUS, ARISTECA, { ...DUSD, stack: ["Solidity", "Foundry"] }],
     skills: [
-        { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Go", "SQL", "Solidity"] },
+        { group: "Languages", items: ["TypeScript", "JavaScript", "Rust", "Python", "Go", "SQL", "Solidity"] },
         { group: "Frontend", items: ["React 19", "React Router 7", "Vite", "Tailwind CSS", "TanStack Query", "Ant Design"] },
-        { group: "Backend", items: ["Node.js", "Express", "Hono", "Django REST Framework", "SQLite", "REST and WebSocket APIs"] },
-        { group: "Delivery", items: ["Docker", "AWS", "GitHub Actions", "Vitest", "Sentry", "Lighthouse CI"] },
+        { group: "Backend", items: ["Node.js", "Hono", "Express", "Django REST Framework", "PostgreSQL", "REST and WebSocket APIs"] },
+        { group: "Delivery", items: ["Docker", "AWS", "Cloudflare", "GitHub Actions", "Vitest", "Sentry", "Lighthouse CI"] },
     ],
     certificates: [CERTIFICATES.security, CERTIFICATES.solidity, CERTIFICATES.cs50w, CERTIFICATES.cs50x],
 }
@@ -202,35 +200,38 @@ export const WEB3: ResumeDocument = {
     file: RESUMES.security.href.slice(1),
     title: "Smart Contract Auditor and Web3 Engineer",
     summary:
-        "Smart contract auditor and Web3 engineer. I review Solidity with Foundry, Slither and line-by-line manual review, and publish reports in full where terms allow. I also ship DeFi in production, so I read code the way an integrator will use it and an attacker will abuse it. Guiding principle: security before productivity.",
-    experience: [AUDITING, TRADING_AND_DEFI, { ...CLIENT_WORK, bullets: CLIENT_WORK.bullets?.slice(0, 2), stack: undefined }],
+        "Smart contract auditor and Web3 engineer. I review Solidity with Foundry, Slither and line-by-line manual review, and publish reports in full where terms allow. I also ship DeFi in production, so I read code the way an integrator will use it and an attacker will abuse it. I build tools for it too: Theseus looks for holes, StarTrace follows the stolen money.",
+    experience: [
+        AUDITING,
+        { ...TRADING_AND_DEFI, bullets: [THEFI, STARTRACE, ARCORVUS, BRIDGING] },
+        { ...CLIENT_WORK, bullets: CLIENT_WORK.bullets?.slice(0, 2), stack: undefined },
+    ],
     projects: [
         DUSD,
         THESEUS,
         {
             title: "Merkle Airdrop",
             when: "Mar – Apr 2026",
-            lede: "Token distribution that verifies claims with Merkle proofs and EIP-712 signatures, so a relayer can pay the gas. Stateful invariant tests check that no address claims twice and the allocation is never exceeded.",
+            lede: "Token distribution that verifies claims with Merkle proofs and EIP-712 signatures, so a relayer can pay the gas. Based on an exercise in Cyfrin's Foundry course, which I extended: stateful invariant tests check that no address claims twice and the allocation is never exceeded.",
             stack: ["Solidity", "Foundry"],
             link: { label: "Source", href: "https://github.com/laulj/merkle-airdrop" },
         },
-        CCCR,
+        ARISTECA,
     ],
     skills: [
         { group: "Smart contracts", items: ["Solidity", "Foundry", "OpenZeppelin", "Chainlink", "ERC-20", "ERC-4626"] },
         {
             group: "Security",
-            items: ["Manual review", "Slither", "Aderyn", "Stateful invariant fuzzing", "Formal verification", "Proof-of-concept exploits"],
+            items: ["Manual review", "Slither", "Aderyn", "Stateful invariant fuzzing", "Proof-of-concept exploits"],
         },
         { group: "DeFi", items: ["ethers.js", "LI.FI", "Aave V3", "Compound V3", "Morpho", "Uniswap V3"] },
-        { group: "Engineering", items: ["TypeScript", "React", "Node.js", "Python", "Go", "Docker"] },
+        { group: "Engineering", items: ["TypeScript", "React", "Node.js", "Rust", "Python", "PostgreSQL", "Docker"] },
     ],
     certificates: [
         CERTIFICATES.security,
         CERTIFICATES.advancedFoundry,
         CERTIFICATES.foundry,
         CERTIFICATES.solidity,
-        CERTIFICATES.blockchainBasics,
         CERTIFICATES.alchemy,
         CERTIFICATES.cs50x,
     ],

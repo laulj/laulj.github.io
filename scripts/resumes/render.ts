@@ -14,6 +14,9 @@ const bare = (href: string) => href.replace(/^https?:\/\//, "").replace(/\/$/, "
 
 const link = (href: string, label = bare(href)) => `<a href="${escape(href)}">${escape(label)}</a>`
 
+/** Words that may hold a link, written [like this](https://…). */
+const words = (text: string) => escape(text).replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2">$1</a>')
+
 const pills = (items?: string[]) => (items?.length ? `<ul class="pills">${items.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>` : "")
 
 function entry(item: Entry): string {
@@ -27,7 +30,7 @@ function entry(item: Entry): string {
         ${item.when ? `<time>${escape(item.when)}</time>` : ""}
     </header>
     ${item.lede ? `<p>${escape(item.lede)}${href ? ` <span class="ref">${href}</span>` : ""}</p>` : ""}
-    ${item.bullets?.length ? `<ul class="bullets">${item.bullets.map((b) => `<li>${escape(b)}</li>`).join("")}</ul>` : ""}
+    ${item.bullets?.length ? `<ul class="bullets">${item.bullets.map((b) => `<li>${words(b)}</li>`).join("")}</ul>` : ""}
     ${!item.lede && href ? `<p class="ref">${href}</p>` : ""}
     ${pills(item.stack)}
 </article>`
@@ -114,9 +117,11 @@ time { flex: none; font-family: "Geist Mono", monospace; font-size: 7.8pt; color
 .ref { white-space: nowrap; }
 
 .bullets { margin-top: 3pt; list-style: none; }
-.bullets li { position: relative; padding-left: 10pt; }
+/* The dash floats and is not positioned: a positioned bullet is written into the PDF after everything else, and software that
+   reads it in order then finds the jobs empty and their bullets in a heap. */
+.bullets li { padding-left: 10pt; }
 .bullets li + li { margin-top: 2pt; }
-.bullets li::before { content: ""; position: absolute; left: 1.5pt; top: 0.62em; width: 3pt; height: 0.75pt; background: var(--muted); }
+.bullets li::before { content: ""; float: left; width: 3pt; height: 0.75pt; margin: 0.62em 5.5pt 0 -8.5pt; background: var(--muted); }
 
 .pills { display: flex; flex-wrap: wrap; gap: 3pt; margin-top: 4.5pt; list-style: none; }
 .pills li {
