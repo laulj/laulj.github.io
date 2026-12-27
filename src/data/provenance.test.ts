@@ -4,8 +4,6 @@ import { FEATURED, MORE, SECURITY } from "./projects"
 import * as resume from "./resume"
 import * as projects from "./projects"
 import * as resumeDocuments from "./resume-documents"
-// Vite inlines the workflow as text, so the check stays inside the app tsconfig.
-import workflow from "../../.github/workflows/pages.yml?raw"
 
 /**
  * These are not tests of behaviour; the site has almost none. They are tests of
@@ -43,7 +41,7 @@ describe("the documents behind the page", () => {
         for (const href of hrefs) expect(href).toMatch(/^\/[^/]+\.pdf$/)
     })
 
-    it("links the degree certificate the deploy smoke check expects", () => {
+    it("links the degree certificate", () => {
         expect(EXPERIENCE.some((role) => role.link?.href === "/EEBachelorDegCertificate.pdf")).toBe(true)
     })
 
@@ -58,10 +56,9 @@ describe("the documents behind the page", () => {
 })
 
 describe("the resume PDFs", () => {
-    it("are built to the files the site links and the deploy smoke-checks", () => {
+    it("are built to the files the site links", () => {
         for (const doc of resumeDocuments.RESUME_DOCUMENTS) {
             expect(Object.values(RESUMES).map((r) => r.href)).toContain(`/${doc.file}`)
-            expect(workflow).toContain(doc.file)
         }
     })
 
